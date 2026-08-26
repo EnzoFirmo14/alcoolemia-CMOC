@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-cmoc: #2D1B69;
+  --color-cmoc-light: #3d2590;
+  --color-cmoc-dark: #1e1247;
+  --color-cmoc-green: #4DB848;
+}
+
+@keyframes nfc-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 27, 105, 0.4); }
+  50% { box-shadow: 0 0 0 24px rgba(45, 27, 105, 0); }
+}
+
+@keyframes nfc-pulse-fast {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 27, 105, 0.7); }
+  50% { box-shadow: 0 0 0 32px rgba(45, 27, 105, 0); }
+}
+
+@keyframes ring-expand {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes ring-expand-fast {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes success-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.nfc-idle { animation: nfc-pulse 2.5s ease-in-out infinite; }
+.nfc-reading { animation: nfc-pulse-fast 0.8s ease-in-out infinite; }
+
+.ring-idle {
+  animation: ring-expand 2.5s ease-out infinite;
+}
+.ring-idle-2 {
+  animation: ring-expand 2.5s ease-out 1.25s infinite;
+}
+.ring-reading {
+  animation: ring-expand-fast 0.9s ease-out infinite;
+}
+.ring-reading-2 {
+  animation: ring-expand-fast 0.9s ease-out 0.45s infinite;
+}
+
+.fade-up { animation: fade-up 0.35s ease-out forwards; }
+.success-pop { animation: success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+* { font-family: 'Inter', sans-serif; }
+body { background: #F1F5F9; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }

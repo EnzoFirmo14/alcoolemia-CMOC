@@ -1,0 +1,10 @@
+{
+  "description": "Enables users to quickly capture and organize ideas in a simple, intuitive interface, enhancing creativity and productivity for individuals and teams.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
