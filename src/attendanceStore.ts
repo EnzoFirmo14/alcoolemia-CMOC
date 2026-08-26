@@ -98,6 +98,23 @@ export function getActiveCheckIn(matricula: string): AttendanceRecord | undefine
   return records.find((r) => r.matricula === matricula && r.data === getTodayString())
 }
 
+/** Demo only: resets an existing record back to AGUARDANDO so it can be re-tested */
+export function resetRecordForDemo(matricula: string): void {
+  const records = getAttendanceRecords()
+  const today = getTodayString()
+  const index = records.findIndex((r) => r.matricula === matricula && r.data === today)
+  if (index !== -1) {
+    records[index] = {
+      ...records[index],
+      checkOut: null,
+      resultado: null,
+      status: "AGUARDANDO",
+      tempo: "Agora",
+    }
+    saveAttendanceRecords(records)
+  }
+}
+
 export function addCheckIn(emp: Employee, timeStr: string): AttendanceRecord {
   const records = getAttendanceRecords()
   const today = getTodayString()

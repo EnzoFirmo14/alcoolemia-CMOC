@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react"
 import { findByNFC as findEmployeeByNFC, getEmployees } from "../employeeStore"
-import { getActiveCheckIn, completeTest } from "../attendanceStore"
+import { getActiveCheckIn, completeTest, resetRecordForDemo } from "../attendanceStore"
 import {
   type Screen,
   type Resultado,
@@ -77,6 +77,9 @@ export default function Medico() {
       const list = getEmployees()
       const emp = list[scanIndex % list.length]
       setScanIndex((i) => i + 1)
+      // Reset para AGUARDANDO antes de processar, permitindo retestar
+      resetRecordForDemo(emp.nfcId ?? emp.matricula)
+      resetRecordForDemo(emp.matricula)
       processCard(emp.nfcId ?? emp.matricula)
     }, 1600)
   }, [isWaiting, scanIndex, processCard])
@@ -128,11 +131,10 @@ export default function Medico() {
 
               <button
                 onClick={() => handleResultado(screen.emp, screen.time, "POSITIVO")}
-                className="flex-1 bg-red-600 hover:bg-red-500 active:bg-red-700 text-white rounded-3xl flex flex-col items-center justify-center gap-3 p-6 transition-all shadow-lg hover:shadow-red-200/60 hover:scale-[1.01] min-h-40 border-4 border-red-400"
+                className="sm:w-1/5 bg-red-800 hover:bg-red-700 active:bg-red-900 text-white rounded-3xl flex flex-col items-center justify-center gap-2 p-3 transition-all shadow-lg hover:shadow-red-200/40 border-2 border-red-500 min-h-40"
               >
-                <WarningCircle size={64} />
-                <span className="text-4xl sm:text-5xl font-black tracking-widest">POSITIVO</span>
-                <span className="text-sm font-semibold text-red-100 tracking-wide">Álcool detectado (requer confirmação)</span>
+                <WarningCircle size={28} />
+                <span className="text-sm font-black tracking-widest text-center leading-tight">POSITIVO</span>
               </button>
             </div>
           </div>
